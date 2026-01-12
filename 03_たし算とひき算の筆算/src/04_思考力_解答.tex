@@ -1,0 +1,133 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=5mm, bottom=5mm, left=5mm, right=5mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=20pt, font=\large\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\normalsize
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{19pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【思考力】}
+\hfill
+\begin{tabular}{|p{65mm}|}
+  \hline
+  \rule{0pt}{22pt}{\large \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{3mm}
+{\large 次の 計算を くふうして しましょう。}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large (1) $299 + 456$}
+
+\vspace{1mm}
+\hspace{15mm}\textcolor{answerred}{\large\bfseries 答え：755}\\
+\hspace{15mm}\textcolor{answerred}{\normalsize くふう：$300 + 456 - 1 = 756 - 1 = 755$}
+
+\vspace{4mm}
+
+\hspace{10mm}{\large (2) $503 - 198$}
+
+\vspace{1mm}
+\hspace{15mm}\textcolor{answerred}{\large\bfseries 答え：305}\\
+\hspace{15mm}\textcolor{answerred}{\normalsize くふう：$503 - 200 + 2 = 303 + 2 = 305$}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}キリのいい数に して 計算し、あとで 調整しましょう。
+\end{tcolorbox}
+
+% ===== 2ページ目 =====
+\newpage
+
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【思考力】（つづき）}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{3mm}
+{\large たくやさんは こう言いました。}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+  {\large「$458 + 275$ の 答えを たしかめるには、\\
+  答えから $275$ を 引けば $458$ に なるはず！」}
+\end{tcolorbox}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large たくやさんの 言っていることは 正しいですか。理由も かきましょう。}
+
+\vspace{2mm}
+\hspace{15mm}\textcolor{answerred}{\large\bfseries 正しい}\\[3mm]
+\hspace{15mm}\textcolor{answerred}{\normalsize \bfseries 【理由】}\\
+\hspace{15mm}\textcolor{answerred}{\normalsize たし算と ひき算は 逆の 計算だから。}\\
+\hspace{15mm}\textcolor{answerred}{\normalsize $458 + 275 = 733$}\\
+\hspace{15mm}\textcolor{answerred}{\normalsize $733 - 275 = 458$ ✓}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}たし算の 答えを たしかめる 方法を 考えましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \large \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

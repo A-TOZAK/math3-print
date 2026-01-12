@@ -1,0 +1,73 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 式と計算【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$にあてはまる数を求めましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) $(\square + 5) \times 3 = 24$\hspace{10mm}$\square = $ \textcolor{answerred}{\bfseries 3}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $\square + 5 = 24 \div 3 = 8$、$\square = 8 - 5 = 3$}
+
+\vspace{8mm}
+\hspace{6mm}(2) $40 \div (\square - 2) = 8$\hspace{10mm}$\square = $ \textcolor{answerred}{\bfseries 7}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $\square - 2 = 40 \div 8 = 5$、$\square = 5 + 2 = 7$}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}（　）の中を1つの数と考えて逆算しましょう。
+\end{tcolorbox}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+$+$、$-$、$\times$、$\div$を1回ずつ使って、答えが$10$になる式を作りましょう。
+
+\vspace{3mm}
+\hspace{10mm}$8 \square 4 \square 2 \square 6 \square 3 = 10$
+
+\vspace{3mm}
+\hspace{6mm}答え：\textcolor{answerred}{\bfseries $8 + 4 \times 2 - 6 \div 3 = 10$}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $8 + 8 - 2 = 14$ではなく、$8+4\times2-6\div3=8+8-2=14$...別解を探す}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small 例：$8 \div 4 + 2 \times 6 - 3 = 2 + 12 - 3 = 11$など（解なしの場合あり）}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

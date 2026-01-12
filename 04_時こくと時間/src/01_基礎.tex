@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 時こくと時間【基礎】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 1分 = \underline{\hspace{15mm}}秒 & (2) 1時間 = \underline{\hspace{15mm}}分 \\[12mm]
+  (3) 2分 = \underline{\hspace{15mm}}秒 & (4) 3時間 = \underline{\hspace{15mm}}分 \\[12mm]
+  (5) 120秒 = \underline{\hspace{15mm}}分 & (6) 120分 = \underline{\hspace{15mm}}時間 \\[12mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}1分$=60$秒、1時間$=60$分 を 思い出しましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+次の 時刻を もとめましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}(1) 午前$9$時から $3$時間後の 時刻
+
+\vspace{2mm}
+\hspace{10mm}答え（午前\underline{\hspace{15mm}}時）
+
+\vspace{6mm}
+
+\hspace{6mm}(2) 午後$2$時から $30$分後の 時刻
+
+\vspace{2mm}
+\hspace{10mm}答え（午後\underline{\hspace{10mm}}時\underline{\hspace{10mm}}分）
+
+\vspace{6mm}
+
+\hspace{6mm}(3) 午前$11$時$30$分から $1$時間後の 時刻
+
+\vspace{2mm}
+\hspace{10mm}答え（午後\underline{\hspace{10mm}}時\underline{\hspace{10mm}}分）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}時刻に 時間を たしましょう。正午をこえるときは 午後に なります。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 時こくと時間【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+さとしさんは こう言いました。
+
+\vspace{3mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+  「午後$3$時$40$分から $50$分後は 午後$3$時$90$分だよ！」
+\end{tcolorbox}
+
+\vspace{3mm}
+
+\hspace{6mm}さとしさんの 言っていることは 正しいですか。\\
+\hspace{6mm}正しくない場合は、正しい答えと その理由を かきましょう。
+
+\vspace{25mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$60$分$=$1時間 です。$60$分をこえたら どうなるでしょう。
+\end{tcolorbox}
+
+\vspace{5mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+みきさんは 1日の 生活を ふりかえりました。
+
+\vspace{3mm}
+
+\hspace{6mm}・朝ごはん：午前$7$時$15$分から $20$分間\\
+\hspace{6mm}・学校：午前$8$時$30$分から 午後$3$時$30$分まで\\
+\hspace{6mm}・習い事：午後$5$時から $1$時間$30$分
+
+\vspace{3mm}
+
+\hspace{6mm}(1) 学校に いた時間は 何時間ですか。
+
+\vspace{12mm}
+
+\hspace{10mm}答え（\hspace{20mm}時間）
+
+\vspace{3mm}
+
+\hspace{6mm}(2) 習い事が おわるのは 何時何分ですか。
+
+\vspace{12mm}
+
+\hspace{10mm}答え（午後\hspace{10mm}時\hspace{10mm}分）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}(1) 午前と午後を またぐときは、まず 正午まで 何時間か 考えましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

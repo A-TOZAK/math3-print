@@ -1,0 +1,60 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 総復習【基礎】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+次の計算をしましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $24 \times 3 =$ \textcolor{answerred}{\bfseries 72} & (2) $84 \div 4 =$ \textcolor{answerred}{\bfseries 21} \\[8mm]
+  (3) $2.5 + 1.8 =$ \textcolor{answerred}{\bfseries 4.3} & (4) $\dfrac{3}{7} + \dfrac{2}{7} =$ \textcolor{answerred}{\bfseries $\dfrac{5}{7}$} \\[3mm]
+\end{tabular}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+$\square$にあてはまる数を書きましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) $5$kg $=$ \textcolor{answerred}{\bfseries 5000}g\hspace{15mm}(2) $3$km $=$ \textcolor{answerred}{\bfseries 3000}m
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}1kg $=$ 1000g、1km $=$ 1000m
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

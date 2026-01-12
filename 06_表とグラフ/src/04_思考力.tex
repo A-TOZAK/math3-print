@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 表とグラフ【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+けんたさんは こう言いました。
+
+\vspace{3mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+  「ぼうグラフで ぼうが 2倍の 高さなら、\\
+  人数も ちょうど 2倍だよ！」
+\end{tcolorbox}
+
+\vspace{3mm}
+
+\hspace{6mm}けんたさんの 言っていることは 正しいですか。\\
+\hspace{6mm}理由も かきましょう。
+
+\vspace{25mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}ぼうグラフは 高さで 数の 大きさを 表しています。
+\end{tcolorbox}
+
+\vspace{5mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+あなたの クラスで すきな きゅう食を 調べます。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) どんな きゅう食を 調べたいですか。4つ かきましょう。
+
+\vspace{3mm}
+
+\hspace{10mm}\underline{\hspace{25mm}}、\underline{\hspace{25mm}}、\underline{\hspace{25mm}}、\underline{\hspace{25mm}}
+
+\vspace{5mm}
+
+\hspace{6mm}(2) 調べた 結果を 表に まとめましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}
+\begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \rule{0pt}{18pt}きゅう食 & \hspace{12mm} & \hspace{12mm} & \hspace{12mm} & \hspace{12mm} & 合計 \\
+  \hline
+  \rule{0pt}{18pt}人数（人） & \hspace{12mm} & \hspace{12mm} & \hspace{12mm} & \hspace{12mm} & \hspace{12mm} \\
+  \hline
+\end{tabular}
+
+\vspace{4mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}自分で 調べたいことを 考えて、表に まとめましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

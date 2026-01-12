@@ -1,0 +1,121 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries わり算【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+「$12 \div 3$」の しきに なる もんだいを 2つ つくりましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}(1) 「1人分は 何こ」と きく もんだい
+
+\vspace{18mm}
+
+\hspace{6mm}(2) 「何人に 分けられる」と きく もんだい
+
+\vspace{18mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}(1)は「全部で → 1人分」、(2)は「全部で → 何人分」
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+あやかさんは こう言いました。
+
+\vspace{2mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+「$24 \div 6$ の 答えは、$6 \times \square = 24$ の $\square$ と 同じだよ。」
+\end{tcolorbox}
+
+\vspace{2mm}
+
+\hspace{6mm}(1) あやかさんの 言っていることは 正しいですか。理由も かきましょう。
+
+\vspace{18mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}わり算と かけ算の 関係を 考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+次の 2つの もんだいで、答えの いみが ちがいます。どう ちがいますか。
+
+\vspace{2mm}
+
+\hspace{6mm}ア：15このあめを 3人で 分ける → 答え 5こ\\
+\hspace{6mm}イ：15このあめを 3こずつ 分ける → 答え 5人
+
+\vspace{20mm}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

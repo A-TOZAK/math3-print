@@ -1,0 +1,136 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 九九の表とかけ算【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の かけ算を しましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{p{35mm}p{35mm}p{35mm}}
+  (1) $10 \times 4 =$ \textcolor{answerred}{\bfseries 40} & (2) $6 \times 10 =$ \textcolor{answerred}{\bfseries 60} & (3) $10 \times 10 =$ \textcolor{answerred}{\bfseries 100} \\[8mm]
+  (4) $0 \times 7 =$ \textcolor{answerred}{\bfseries 0} & (5) $12 \times 0 =$ \textcolor{answerred}{\bfseries 0} & (6) $10 \times 0 =$ \textcolor{answerred}{\bfseries 0} \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$10$のだんと$0$のかけ算を 思い出しましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $10 \times 6 = \square \times 10$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 6} \\[2mm]
+  \textcolor{answerred}{\small 交換の法則} & \\[5mm]
+  (2) $5 \times 10 = 10 \times \square$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 5} \\[2mm]
+  \textcolor{answerred}{\small 交換の法則} & \\[5mm]
+  (3) $8 \times \square = 40$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 5} \\[2mm]
+  \textcolor{answerred}{\small $40 \div 8 = 5$} & \\[5mm]
+  (4) $\square \times 6 = 36$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 6} \\[2mm]
+  \textcolor{answerred}{\small $36 \div 6 = 6$} & \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}かけ算の こうかんの きまり や 九九を 使いましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+$7$のだんの 九九の 答えを かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+  \hline
+  \rule{0pt}{18pt}$7\times1$ & $7\times2$ & $7\times3$ & $7\times4$ & $7\times5$ & $7\times6$ & $7\times7$ & $7\times8$ & $7\times9$ \\
+  \hline
+  \rule{0pt}{18pt}\textcolor{answerred}{\bfseries 7} & \textcolor{answerred}{\bfseries 14} & \textcolor{answerred}{\bfseries 21} & \textcolor{answerred}{\bfseries 28} & \textcolor{answerred}{\bfseries 35} & \textcolor{answerred}{\bfseries 42} & \textcolor{answerred}{\bfseries 49} & \textcolor{answerred}{\bfseries 56} & \textcolor{answerred}{\bfseries 63} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+
+\hspace{6mm}かける数が $1$ふえると、答えは いくつ ふえますか。
+
+\vspace{2mm}
+\hspace{6mm}（答え）\textcolor{answerred}{\bfseries 7}ずつ ふえる
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

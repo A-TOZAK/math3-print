@@ -1,0 +1,171 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=5mm, bottom=5mm, left=5mm, right=5mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=20pt, font=\large\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\normalsize
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{19pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【基礎】}
+\hfill
+\begin{tabular}{|p{65mm}|}
+  \hline
+  \rule{0pt}{22pt}{\large 名前：\hspace{45mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{3mm}
+{\large 筆算で 計算しましょう。}
+
+\vspace{3mm}
+
+\hspace{10mm}
+\begin{tabular}{p{55mm}p{55mm}}
+{\large (1)} & {\large (2)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  234 \\
++ 152 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  361 \\
++ 427 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[30mm]
+
+{\large (3)} & {\large (4)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  543 \\
++ 235 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  476 \\
++ 318 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[25mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}位を そろえて 一の位から 計算しましょう。
+\end{tcolorbox}
+
+% ===== 2ページ目 =====
+\newpage
+
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【基礎】（つづき）}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{3mm}
+{\large 筆算で 計算しましょう。}
+
+\vspace{3mm}
+
+\hspace{10mm}
+\begin{tabular}{p{55mm}p{55mm}}
+{\large (1)} & {\large (2)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  576 \\
+- 243 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  689 \\
+- 351 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[30mm]
+
+{\large (3)} & {\large (4)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  847 \\
+- 625 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  958 \\
+- 436 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[25mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}位を そろえて 一の位から 計算しましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \large できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

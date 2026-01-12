@@ -1,0 +1,153 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=5mm, bottom=5mm, left=5mm, right=5mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=20pt, font=\large\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\normalsize
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{19pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【まとめ】}
+\hfill
+\begin{tabular}{|p{65mm}|}
+  \hline
+  \rule{0pt}{22pt}{\large 名前：\hspace{45mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{3mm}
+{\large 筆算で 計算しましょう。}
+
+\vspace{3mm}
+
+\hspace{10mm}
+\begin{tabular}{p{55mm}p{55mm}}
+{\large (1)} & {\large (2)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  378 \\
++ 465 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  829 \\
++ 183 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[30mm]
+
+{\large (3)} & {\large (4)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  645 \\
+- 278 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  702 \\
+- 359 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[25mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}繰り上がり・繰り下がりに 気をつけましょう。
+\end{tcolorbox}
+
+% ===== 2ページ目 =====
+\newpage
+
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【まとめ】（つづき）}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{3mm}
+{\large えみさんは 450円 もっています。168円の ノートを 買うと、\\
+\hspace{8mm}のこりは いくらですか。}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large （式）}
+
+\vspace{12mm}
+
+\hspace{10mm}{\large 答え（\hspace{30mm}円）}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{3mm}
+{\large 次の 計算を くふうして しましょう。}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large $398 + 257$}
+
+\vspace{12mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}$398$を $400$に して 考えましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \large できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

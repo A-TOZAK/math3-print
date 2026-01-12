@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 九九の表とかけ算【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+$9$のだんの 九九の 答えを かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+  \hline
+  \rule{0pt}{18pt}$9\times1$ & $9\times2$ & $9\times3$ & $9\times4$ & $9\times5$ & $9\times6$ & $9\times7$ & $9\times8$ & $9\times9$ \\
+  \hline
+  \rule{0pt}{18pt} & & & & & & & & \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+
+\hspace{6mm}(1) なにか 気づいた ことを 一つ かきましょう。
+
+\vspace{15mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}答えの 十の位と 一の位を たすと？　答えは 何の倍数？
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+たけしさんは こう言いました。
+
+\vspace{2mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+「$10 \times 5$ は、$10 + 10 + 10 + 10 + 10$ でも もとめられるよ。」
+\end{tcolorbox}
+
+\vspace{2mm}
+
+\hspace{6mm}(1) たけしさんの 言っていることは 正しいですか。理由も かきましょう。
+
+\vspace{18mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}かけ算は 同じ数を くりかえし たす ことと 同じです。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+「$6 \times 4$」の しきに なる もんだいを つくりましょう。
+
+\vspace{25mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}「$6$こずつ $4$つ分」や「$1$つ$6$円の ものを $4$こ」など。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

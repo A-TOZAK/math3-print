@@ -1,0 +1,128 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries たし算とひき算（工夫）【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+暗算で 計算しましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}
+\begin{tabular}{p{50mm}p{50mm}}
+  (1) $48 + 35 =$ \textcolor{answerred}{\bfseries 83} & (2) $67 + 28 =$ \textcolor{answerred}{\bfseries 95} \\[8mm]
+  (3) $52 + 39 =$ \textcolor{answerred}{\bfseries 91} & (4) $74 - 28 =$ \textcolor{answerred}{\bfseries 46} \\[8mm]
+  (5) $83 - 47 =$ \textcolor{answerred}{\bfseries 36} & (6) $91 - 35 =$ \textcolor{answerred}{\bfseries 56} \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}繰り上がり、繰り下がりに 気をつけて 計算しましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+工夫して 計算しましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) $99 + 56$
+
+\vspace{2mm}
+\hspace{10mm}（工夫のしかた）\textcolor{answerred}{$99$を $100$と 考える}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $100 + 56 = 156$、$156 - 1 = 155$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 155}）
+
+\vspace{4mm}
+
+\hspace{6mm}(2) $102 - 48$
+
+\vspace{2mm}
+\hspace{10mm}（工夫のしかた）\textcolor{answerred}{$102$を $100$と 考える}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $100 - 48 = 52$、$52 + 2 = 54$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 54}）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$99$を $100$に、$102$を $100$に して 考えましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 分数【まとめ】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+色のついた部分を分数で表しましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \draw[thick] (0,0) circle (0.8cm);
+  \fill[mainblue!50] (0,0) -- (0.8,0) arc (0:90:0.8) -- cycle;
+  \draw[thick] (0,0) -- (0.8,0);
+  \draw[thick] (0,0) -- (0,0.8);
+  \draw[thick] (0,0) -- (-0.8,0);
+  \draw[thick] (0,0) -- (0,-0.8);
+\end{tikzpicture}
+\hspace{15mm}答え（\textcolor{answerred}{\bfseries $\dfrac{1}{4}$}）
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small ※ 4つに分けた1つ分}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+次の計算をしましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $\dfrac{2}{9} + \dfrac{4}{9} =$ \textcolor{answerred}{\bfseries $\dfrac{6}{9}$} & (2) $\dfrac{7}{8} - \dfrac{3}{8} =$ \textcolor{answerred}{\bfseries $\dfrac{4}{8}$} \\[8mm]
+\end{tabular}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small (1) $2 + 4 = 6$ (2) $7 - 3 = 4$（分子だけ計算）}
+
+\vspace{3mm}
+\problemnum{3}\hspace{2mm}
+$1$Lのジュースを$3$人で同じ量ずつ分けます。$1$人分は何Lですか。
+
+\vspace{2mm}
+\hspace{6mm}（式）\textcolor{answerred}{\bfseries $1 \div 3 = \dfrac{1}{3}$}
+
+\vspace{2mm}
+\hspace{6mm}答え（\textcolor{answerred}{\bfseries $\dfrac{1}{3}$}L）
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

@@ -1,0 +1,142 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=5mm, bottom=5mm, left=5mm, right=5mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=20pt, font=\large\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\normalsize
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{19pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【応用】}
+\hfill
+\begin{tabular}{|p{65mm}|}
+  \hline
+  \rule{0pt}{22pt}{\large 名前：\hspace{45mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{3mm}
+{\large 筆算で 計算しましょう。（4けた）}
+
+\vspace{3mm}
+
+\hspace{10mm}
+\begin{tabular}{p{55mm}p{55mm}}
+{\large (1)} & {\large (2)} \\[4mm]
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  2456 \\
++ 1378 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} &
+{\fontsize{18pt}{22pt}\selectfont
+$\begin{array}{r}
+  5234 \\
+- 2679 \\
+\hline
+\rule{0pt}{22pt}\\
+\end{array}$} \\[30mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}4けたも 同じように 一の位から 計算しましょう。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{3mm}
+{\large 750円 もっています。430円の 本を 買いました。\\
+\hspace{8mm}おつりは いくらですか。}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large （式）}
+
+\vspace{12mm}
+
+\hspace{10mm}{\large 答え（\hspace{30mm}円）}
+
+% ===== 2ページ目 =====
+\newpage
+
+\noindent
+{\LARGE\bfseries たし算とひき算の筆算【応用】（つづき）}
+
+\vspace{2mm}
+\hrule height 0.8pt
+\vspace{3mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{3mm}
+{\large 公園に 子どもが 286人 いました。145人 帰りました。\\
+\hspace{8mm}その後、73人 来ました。今 何人 いますか。}
+
+\vspace{2mm}
+
+\hspace{10mm}{\large （式）}
+
+\vspace{15mm}
+
+\hspace{10mm}{\large 答え（\hspace{30mm}人）}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\large\bfseries ヒント：}順番に 計算しましょう。まず ひき算、次に たし算。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \large できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

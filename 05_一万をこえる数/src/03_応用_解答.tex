@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 一万をこえる数【応用】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の 数を 大きい順に ならべましょう。
+
+\vspace{3mm}
+
+\hspace{10mm}$35000$、$53000$、$30500$、$35500$
+
+\vspace{3mm}
+
+\hspace{6mm}大きい順：\textcolor{answerred}{\bfseries 53000 → 35500 → 35000 → 30500}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small 万の位を比較: $5 > 3$ なので $53000$ が最大。\\
+\hspace{6mm}$35000$と$35500$は万の位が同じ → 千の位を比較: $5 > 0$}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}万の位から じゅんに くらべましょう。同じなら 次の位を くらべます。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+次の 計算を しましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) $40000 + 30000 =$\textcolor{answerred}{\bfseries 70000}
+\hspace{5mm}\textcolor{answerred}{\small ※ $4 + 3 = 7$万}
+
+\vspace{5mm}
+
+\hspace{6mm}(2) $70000 - 20000 =$\textcolor{answerred}{\bfseries 50000}
+\hspace{5mm}\textcolor{answerred}{\small ※ $7 - 2 = 5$万}
+
+\vspace{5mm}
+
+\hspace{6mm}(3) $65000 + 8000 =$\textcolor{answerred}{\bfseries 73000}
+\hspace{5mm}\textcolor{answerred}{\small ※ $5000 + 8000 = 13000$}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$10000$が いくつ分か 考えて 計算しましょう。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+ある町の 人口は $48526$人です。\\
+\hspace{6mm}この数を 千の位までの がい数で 表しましょう。
+
+\vspace{2mm}
+\hspace{6mm}（考え方）\textcolor{answerred}{百の位は $5$ なので、繰り上げる。}
+
+\vspace{2mm}
+
+\hspace{6mm}答え　約\textcolor{answerred}{\bfseries 49000}人
+
+\vspace{2mm}
+
+\hspace{6mm}\textcolor{answerred}{\small $48526$ → 百の位が$5$以上なので千の位を繰り上げ → $49000$}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}百の位が $5$以上なら 繰り上げ、$4$以下なら 切り捨て。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

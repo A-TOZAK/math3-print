@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 表とグラフ【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+下の ぼうグラフを 見て 答えましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}
+\begin{tikzpicture}[scale=0.7]
+  % グリッド
+  \draw[gray!30] (0,0) grid[xstep=1.5,ystep=1] (6,5);
+  % 軸
+  \draw[thick,->] (0,0) -- (6.5,0) node[right] {スポーツ};
+  \draw[thick,->] (0,0) -- (0,5.5) node[above] {人数（人）};
+  % 目盛り
+  \foreach \y in {0,5,10,15,20,25}
+    \draw (0,\y/5) node[left] {\y} -- (-0.1,\y/5);
+  % 棒グラフ
+  \fill[mainblue!70] (0.3,0) rectangle (1.2,4);
+  \fill[mainblue!70] (1.8,0) rectangle (2.7,3);
+  \fill[mainblue!70] (3.3,0) rectangle (4.2,2.4);
+  \fill[mainblue!70] (4.8,0) rectangle (5.7,1.6);
+  % ラベル
+  \node at (0.75,-0.4) {\small サッカー};
+  \node at (2.25,-0.4) {\small 野球};
+  \node at (3.75,-0.4) {\small 水泳};
+  \node at (5.25,-0.4) {\small バスケ};
+\end{tikzpicture}
+
+\vspace{4mm}
+
+\hspace{6mm}(1) 1めもりは 何人を 表していますか。
+
+\vspace{2mm}
+\hspace{10mm}答え（\hspace{20mm}人）
+
+\vspace{5mm}
+
+\hspace{6mm}(2) サッカーを すきな人は 何人ですか。
+
+\vspace{2mm}
+\hspace{10mm}答え（\hspace{20mm}人）
+
+\vspace{5mm}
+
+\hspace{6mm}(3) サッカーと 野球の 人数の 差は 何人ですか。
+
+\vspace{2mm}
+\hspace{10mm}答え（\hspace{20mm}人）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}目盛りを よく見て、ぼうの 高さを よみましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

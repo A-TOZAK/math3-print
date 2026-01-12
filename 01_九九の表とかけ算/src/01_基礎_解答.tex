@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 九九の表とかけ算【基礎】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の かけ算を しましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{p{35mm}p{35mm}p{35mm}}
+  (1) $10 \times 2 =$ \textcolor{answerred}{\bfseries 20} & (2) $10 \times 5 =$ \textcolor{answerred}{\bfseries 50} & (3) $10 \times 8 =$ \textcolor{answerred}{\bfseries 80} \\[8mm]
+  (4) $3 \times 10 =$ \textcolor{answerred}{\bfseries 30} & (5) $7 \times 10 =$ \textcolor{answerred}{\bfseries 70} & (6) $9 \times 10 =$ \textcolor{answerred}{\bfseries 90} \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$10$のだんは、かける数を$10$倍した数になります。
+\end{tcolorbox}
+
+\vspace{5mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+次の かけ算を しましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{p{35mm}p{35mm}p{35mm}}
+  (1) $0 \times 5 =$ \textcolor{answerred}{\bfseries 0} & (2) $0 \times 9 =$ \textcolor{answerred}{\bfseries 0} & (3) $4 \times 0 =$ \textcolor{answerred}{\bfseries 0} \\[8mm]
+  (4) $8 \times 0 =$ \textcolor{answerred}{\bfseries 0} & (5) $0 \times 0 =$ \textcolor{answerred}{\bfseries 0} & \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$0$のかけ算は、答えがいつも$0$になります。
+\end{tcolorbox}
+
+\vspace{2mm}
+
+\hspace{6mm}\textcolor{answerred}{\small \bfseries 【解説】どんな数に$0$をかけても、$0$に何をかけても、答えは$0$}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+$8$のだんの 九九の 答えを かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+  \hline
+  \rule{0pt}{18pt}$8\times1$ & $8\times2$ & $8\times3$ & $8\times4$ & $8\times5$ & $8\times6$ & $8\times7$ & $8\times8$ & $8\times9$ \\
+  \hline
+  \rule{0pt}{18pt}\textcolor{answerred}{\bfseries 8} & \textcolor{answerred}{\bfseries 16} & \textcolor{answerred}{\bfseries 24} & \textcolor{answerred}{\bfseries 32} & \textcolor{answerred}{\bfseries 40} & \textcolor{answerred}{\bfseries 48} & \textcolor{answerred}{\bfseries 56} & \textcolor{answerred}{\bfseries 64} & \textcolor{answerred}{\bfseries 72} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$8$ずつ 数が ふえていきます。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries わり算【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の わり算を しましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{p{35mm}p{35mm}p{35mm}}
+  (1) $24 \div 3 =$ & (2) $32 \div 4 =$ & (3) $45 \div 5 =$ \\[12mm]
+  (4) $48 \div 6 =$ & (5) $49 \div 7 =$ & (6) $72 \div 8 =$ \\[12mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}九九を 使って 考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+いちごが 12こ あります。
+
+\vspace{2mm}
+
+\hspace{6mm}(1) 2人に 同じ数ずつ 分けると、1人分は 何こに なりますか。
+
+\vspace{2mm}
+\hspace{10mm}（式）\hspace{40mm}答え（\hspace{20mm}こ）
+
+\vspace{6mm}
+
+\hspace{6mm}(2) 4こずつ お皿に のせると、何皿 できますか。
+
+\vspace{2mm}
+\hspace{10mm}（式）\hspace{40mm}答え（\hspace{20mm}皿）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}「1人分は何こ」は 等分除、「何皿できる」は 包含除 です。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $\square \times 6 = 42$ & \hspace{10mm}$\square$ = \underline{\hspace{20mm}} \\[12mm]
+  (2) $56 \div \square = 8$ & \hspace{10mm}$\square$ = \underline{\hspace{20mm}} \\[12mm]
+\end{tabular}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

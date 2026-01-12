@@ -1,0 +1,79 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 重さ【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 2kg300g = \textcolor{answerred}{\bfseries 2300}g & (2) 4500g = \textcolor{answerred}{\bfseries 4}kg\textcolor{answerred}{\bfseries 500}g \\[8mm]
+  (3) 1kg50g = \textcolor{answerred}{\bfseries 1050}g & (4) 3080g = \textcolor{answerred}{\bfseries 3}kg\textcolor{answerred}{\bfseries 80}g \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}kgの部分を1000倍してgにたすと、全体のg数になります。
+\end{tcolorbox}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+次の計算をしましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) $1$kg$400$g $+$ $2$kg$300$g
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $1 + 2 = 3$kg、$400 + 300 = 700$g}
+
+\vspace{2mm}
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 3}kg\textcolor{answerred}{\bfseries 700}g）
+
+\vspace{5mm}
+\hspace{6mm}(2) $3$kg$700$g $-$ $1$kg$200$g
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $3 - 1 = 2$kg、$700 - 200 = 500$g}
+
+\vspace{2mm}
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 2}kg\textcolor{answerred}{\bfseries 500}g）
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}kg と g を 別々に 計算しましょう。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

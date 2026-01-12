@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries たし算とひき算（工夫）【応用】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+工夫して 計算しましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) $297 + 458$
+
+\vspace{2mm}
+\hspace{10mm}（工夫のしかた）\textcolor{answerred}{$297$を $300$と 考える}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $300 + 458 = 758$、$758 - 3 = 755$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 755}）
+
+\vspace{4mm}
+
+\hspace{6mm}(2) $802 - 398$
+
+\vspace{2mm}
+\hspace{10mm}（工夫のしかた）\textcolor{answerred}{$398$を $400$と 考える}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $802 - 400 = 402$、$402 + 2 = 404$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 404}）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$297$を $300$に、$398$を $400$に して 考えましょう。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+次の 計算を 2つの 方法で もとめましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}$68 + 47 + 32$
+
+\vspace{2mm}
+
+\hspace{6mm}【方法1】順番に 計算する
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $68 + 47 = 115$、$115 + 32 = 147$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 147}）
+
+\vspace{3mm}
+
+\hspace{6mm}【方法2】計算の 順番を くふうする
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $68 + 32 = 100$、$100 + 47 = 147$}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 147}）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$68 + 32 = 100$に なることを 使いましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

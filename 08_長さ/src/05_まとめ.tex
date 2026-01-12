@@ -1,0 +1,75 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 長さ【まとめ】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 4km = \underline{\hspace{18mm}}m & (2) 7m20cm = \underline{\hspace{18mm}}cm \\[10mm]
+  (3) 5600m = \underline{\hspace{10mm}}km\underline{\hspace{10mm}}m & (4) 830cm = \underline{\hspace{10mm}}m\underline{\hspace{10mm}}cm \\[10mm]
+\end{tabular}
+
+\vspace{4mm}
+\problemnum{2}\hspace{2mm}
+次の 計算を しましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) $3$km$700$m $+$ $2$km$500$m
+
+\vspace{10mm}
+\hspace{10mm}答え（\hspace{10mm}km\hspace{10mm}m）
+
+\vspace{4mm}
+\hspace{6mm}(2) $5$m$30$cm $-$ $2$m$60$cm
+
+\vspace{10mm}
+\hspace{10mm}答え（\hspace{10mm}m\hspace{10mm}cm）
+
+\vspace{4mm}
+\problemnum{3}\hspace{2mm}
+たろうさんは 学校まで $1$km$400$m 歩いて 通います。\\
+\hspace{6mm}行きと 帰りで あわせて 何km何m 歩きますか。
+
+\vspace{10mm}
+\hspace{10mm}答え（\hspace{10mm}km\hspace{10mm}m）
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}$1$km$= 1000$m、$1$m$= 100$cm を 使いましょう。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+\end{document}

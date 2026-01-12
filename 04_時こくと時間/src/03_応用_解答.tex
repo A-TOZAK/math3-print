@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 時こくと時間【応用】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+たかしさんは、午前$8$時$50$分に 家を 出て、午前$9$時$25$分に 学校に 着きました。\\
+\hspace{6mm}家から 学校まで 何分 かかりましたか。
+
+\vspace{2mm}
+\hspace{6mm}（式）\textcolor{answerred}{\bfseries $9$時$25$分 $-$ $8$時$50$分 $=$ $35$分}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small ※ $8$時$50$分から$9$時まで$10$分、$9$時から$9$時$25$分まで$25$分 → $10+25=35$分}
+
+\vspace{2mm}
+
+\hspace{6mm}答え（\textcolor{answerred}{\bfseries 35}分）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}着いた時刻から 出た時刻を ひきましょう。時をまたぐときは 気をつけて。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+えいがは 午後$1$時$30$分に はじまり、$2$時間$15$分 ありました。\\
+\hspace{6mm}えいがが おわる 時刻は 何時何分ですか。
+
+\vspace{2mm}
+\hspace{6mm}（式）\textcolor{answerred}{\bfseries $1$時$30$分 $+$ $2$時間$15$分 $=$ $3$時$45$分}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small ※ $1+2=3$時、$30+15=45$分}
+
+\vspace{2mm}
+
+\hspace{6mm}答え（午後\textcolor{answerred}{\bfseries 3}時\textcolor{answerred}{\bfseries 45}分）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}時間と分を それぞれ たして、$60$分をこえたら 繰り上げましょう。
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+ゆみさんは 習い事の教室に 午後$4$時$45$分に 着きたいです。\\
+\hspace{6mm}家から 教室まで $25$分 かかります。\\
+\hspace{6mm}何時何分に 家を 出れば いいですか。
+
+\vspace{2mm}
+\hspace{6mm}（式）\textcolor{answerred}{\bfseries $4$時$45$分 $-$ $25$分 $=$ $4$時$20$分}
+
+\vspace{2mm}
+
+\hspace{6mm}答え（午後\textcolor{answerred}{\bfseries 4}時\textcolor{answerred}{\bfseries 20}分）
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}着きたい時刻から かかる時間を ひきましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

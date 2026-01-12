@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries たし算とひき算（工夫）【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+みさきさんは こう言いました。
+
+\vspace{3mm}
+
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+  「$299 + 56$ は、$300 + 56 = 356$ から\\
+  $1$ を ひいて $355$ に なるよ！」
+\end{tcolorbox}
+
+\vspace{3mm}
+
+\hspace{6mm}みさきさんの 考え方は 正しいですか。
+
+\vspace{2mm}
+
+\textcolor{answerred}{\bfseries 正しい。}
+
+\vspace{2mm}
+
+\textcolor{answerred}{\small 【理由】$299$は $300$より $1$小さい数です。\\
+だから $300 + 56$ を 先に 計算して、$1$ を ひけば\\
+$299 + 56$ の 答えに なります。\\
+$300 + 56 = 356$、$356 - 1 = 355$}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$299 = 300 - 1$ と 考えると どうなるでしょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+次の 計算を できるだけ かんたんに する 方法を 考えましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}$25 + 37 + 75 + 63$
+
+\vspace{2mm}
+
+\hspace{6mm}（くふう）
+
+\vspace{2mm}
+\textcolor{answerred}{\small $25 + 75 = 100$、$37 + 63 = 100$\\
+$100 + 100 = 200$}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small ※ 合わせて $100$に なるペアを 見つける}
+
+\vspace{2mm}
+
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 200}）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}たすと $100$に なる 組み合わせを さがしましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

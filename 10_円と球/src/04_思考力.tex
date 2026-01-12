@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 円と球【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の図のように、3つの円が横にならんでいます。左の円の半径は$3$cm、右の円の半径は$5$cmです。まん中の円の半径は何cmですか。
+
+\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+  % 左の円（半径3cm = 1.5単位）、中央の円（半径5cm = 2.5単位）、右の円（半径5cm = 2.5単位）
+  % 全体26cm: 左直径6 + 中直径10 + 右直径10 = 26
+  % 接点で配置: 左端から3, 中心は3+3+5=11, 右中心は11+5+5=21
+  \draw[thick] (1.5,0) circle (1.5cm);
+  \draw[thick] (6.5,0) circle (2.5cm);
+  \draw[thick] (11.5,0) circle (2.5cm);
+  \fill (1.5,0) circle (3pt);
+  \fill (6.5,0) circle (3pt);
+  \fill (11.5,0) circle (3pt);
+  \node[below] at (1.5,-2) {半径3cm};
+  \node[below] at (6.5,-3) {半径？cm};
+  \node[below] at (11.5,-3) {半径5cm};
+  \draw[thick,<->] (0,-4.5) -- (14,-4.5);
+  \node[below] at (7,-4.5) {全体の長さ 26cm};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\hspace{6mm}（式）
+
+\vspace{20mm}
+
+\hspace{6mm}答え（\hspace{20mm}）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}全体の長さから、左右の円の直径をひいて考えましょう。
+\end{tcolorbox}
+
+\vspace{5mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+円について正しいものに◯、まちがっているものに×をつけましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) 円の中心から円のまわりまでのきょりは、どこでも同じである。（\hspace{8mm}）
+
+\vspace{8mm}
+
+\hspace{6mm}(2) 直径は半径の3倍である。（\hspace{8mm}）
+
+\vspace{8mm}
+
+\hspace{6mm}(3) 1つの円には直径はたくさんある。（\hspace{8mm}）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}円の性質をよく思い出しましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{lightblue}{RGB}{220, 235, 255}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 長さ【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+ゆうきさんは こう言いました。
+
+\vspace{3mm}
+\begin{tcolorbox}[colback=lightblue, colframe=mainblue, arc=2mm, boxrule=0.8pt]
+  「$2$km$500$m と $2500$m は 同じ長さだよ！\\
+  だから $2$km$500$m $= 2.5$km と 書けるね！」
+\end{tcolorbox}
+
+\vspace{3mm}
+\textcolor{answerred}{\bfseries 正しい。}
+
+\vspace{2mm}
+\textcolor{answerred}{\small 【理由】$2$km$500$m $= 2000$m $+ 500$m $= 2500$m\\
+$2500$m $= 2.5 \times 1000$m $= 2.5$km\\
+$500$mは $1000$mの半分なので $0.5$km、あわせて $2.5$km}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$1$km$= 1000$m を 使って 考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+\problemnum{2}\hspace{2mm}
+家から 公園まで $1$km$200$m あります。\\
+\hspace{6mm}公園から さらに $800$m 歩くと 駅に 着きます。\\
+\hspace{6mm}駅から 家に もどるには、同じ道を 通ると 何km歩きますか。
+
+\vspace{2mm}
+\hspace{6mm}（考え方）
+
+\vspace{2mm}
+\textcolor{answerred}{\small 家→公園→駅 の道のりと 同じ。\\
+$1$km$200$m $+ 800$m $= 2$km}
+
+\vspace{2mm}
+\hspace{6mm}答え（\textcolor{answerred}{\bfseries 2}km）
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}行きの道のりを 考えましょう。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 円と球【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+次の図のように、3つの円が横にならんでいます。左の円の半径は$3$cm、右の円の半径は$5$cmです。まん中の円の半径は何cmですか。
+
+\vspace{3mm}
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+  % 3つの円が正しく内接
+  \draw[thick] (1.5,0) circle (1.5cm);
+  \draw[thick] (6.5,0) circle (2.5cm);
+  \draw[thick] (11.5,0) circle (2.5cm);
+  \fill (1.5,0) circle (3pt);
+  \fill (6.5,0) circle (3pt);
+  \fill (11.5,0) circle (3pt);
+  \node[below] at (1.5,-2) {半径3cm};
+  \node[below] at (6.5,-3) {半径？cm};
+  \node[below] at (11.5,-3) {半径5cm};
+  \draw[thick,<->] (0,-4.5) -- (14,-4.5);
+  \node[below] at (7,-4.5) {全体の長さ 26cm};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+\hspace{6mm}（式）\textcolor{answerred}{\bfseries 26 $-$ 6 $-$ 10 $=$ 10、10 $\div$ 2 $=$ 5}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small 左の円の直径：$3 \times 2 = 6$cm}
+
+\vspace{1mm}
+\hspace{10mm}\textcolor{answerred}{\small 右の円の直径：$5 \times 2 = 10$cm}
+
+\vspace{1mm}
+\hspace{10mm}\textcolor{answerred}{\small まん中の円の直径：$26 - 6 - 10 = 10$cm}
+
+\vspace{1mm}
+\hspace{10mm}\textcolor{answerred}{\small まん中の円の半径：$10 \div 2 = 5$cm}
+
+\vspace{2mm}
+\hspace{6mm}答え（\textcolor{answerred}{\bfseries 5cm}）
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}全体の長さから、左右の円の直径をひいて考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+\problemnum{2}\hspace{2mm}
+円について正しいものに◯、まちがっているものに×をつけましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) 円の中心から円のまわりまでのきょりは、どこでも同じである。（\textcolor{answerred}{\bfseries ◯}）
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small ※ これが半径の定義です}
+
+\vspace{4mm}
+\hspace{6mm}(2) 直径は半径の3倍である。（\textcolor{answerred}{\bfseries ×}）
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small ※ 直径は半径の2倍です}
+
+\vspace{4mm}
+\hspace{6mm}(3) 1つの円には直径はたくさんある。（\textcolor{answerred}{\bfseries ◯}）
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small ※ 中心を通る直線は無数にあります}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}円の性質をよく思い出しましょう。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

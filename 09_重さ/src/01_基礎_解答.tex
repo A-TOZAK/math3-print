@@ -1,0 +1,71 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 重さ【基礎】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 1kg = \textcolor{answerred}{\bfseries 1000}g & (2) 1000g = \textcolor{answerred}{\bfseries 1}kg \\[8mm]
+  (3) 2kg = \textcolor{answerred}{\bfseries 2000}g & (4) 3000g = \textcolor{answerred}{\bfseries 3}kg \\[8mm]
+  (5) 5kg = \textcolor{answerred}{\bfseries 5000}g & (6) 4000g = \textcolor{answerred}{\bfseries 4}kg \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}1kg$= 1000$g
+\end{tcolorbox}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+重い順に ならべましょう。
+
+\vspace{3mm}
+\hspace{10mm}500g、2kg、1500g
+
+\vspace{3mm}
+\hspace{6mm}重い順：\textcolor{answerred}{\bfseries 2kg → 1500g → 500g}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small ※ 2kg $= 2000$g なので最も重い}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}同じ 単位に そろえて くらべましょう。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

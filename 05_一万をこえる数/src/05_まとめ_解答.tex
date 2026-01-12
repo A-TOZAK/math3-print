@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 一万をこえる数【まとめ】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の 数を 数字で かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 八万四千 & \textcolor{answerred}{\bfseries 84000} \\[6mm]
+  (2) 十二万五千六百 & \textcolor{answerred}{\bfseries 125600} \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+$593472$ について 答えましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}(1) この数を 漢字で かきましょう。
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\bfseries 五十九万三千四百七十二}
+
+\vspace{3mm}
+
+\hspace{6mm}(2) $9$は 何の位の 数字ですか。
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\bfseries 万}の位
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small $593472$ → 5(十万)9(万)3(千)4(百)7(十)2(一)}
+
+\vspace{3mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $50000 + 30000 =$ \textcolor{answerred}{\bfseries 80000} & (2) $90000 - 45000 =$ \textcolor{answerred}{\bfseries 45000} \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+
+% ===== 問題4 =====
+\problemnum{4}\hspace{2mm}
+次の 数を 大きい順に ならべましょう。
+
+\vspace{3mm}
+
+\hspace{10mm}$56000$、$65000$、$56500$、$55600$
+
+\vspace{3mm}
+
+\hspace{6mm}大きい順：\textcolor{answerred}{\bfseries 65000 → 56500 → 56000 → 55600}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small 万の位: $6 > 5$ なので $65000$ が最大。\\
+\hspace{6mm}残り3つは万の位が$5$で同じ → 千の位を比較}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}位ごとに 数字を くらべましょう。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

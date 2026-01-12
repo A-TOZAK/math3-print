@@ -1,0 +1,74 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 何倍でしょう【基礎】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $6$は$2$の\textcolor{answerred}{\bfseries 3}倍 & (2) $15$は$3$の\textcolor{answerred}{\bfseries 5}倍 \\[8mm]
+  (3) $20$は$4$の\textcolor{answerred}{\bfseries 5}倍 & (4) $28$は$7$の\textcolor{answerred}{\bfseries 4}倍 \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small (1) $6 \div 2 = 3$ (2) $15 \div 3 = 5$ (3) $20 \div 4 = 5$ (4) $28 \div 7 = 4$}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}「〇は△の何倍」は、〇 $\div$ △ で求めます。
+\end{tcolorbox}
+
+\vspace{5mm}
+\problemnum{2}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $3$の$4$倍は\textcolor{answerred}{\bfseries 12} & (2) $5$の$6$倍は\textcolor{answerred}{\bfseries 30} \\[8mm]
+  (3) $7$の$3$倍は\textcolor{answerred}{\bfseries 21} & (4) $8$の$5$倍は\textcolor{answerred}{\bfseries 40} \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+\hspace{6mm}\textcolor{answerred}{\small (1) $3 \times 4 = 12$ (2) $5 \times 6 = 30$ (3) $7 \times 3 = 21$ (4) $8 \times 5 = 40$}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ポイント：}「〇の△倍」は、〇 $\times$ △ で求めます。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}

@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 九九の表とかけ算【まとめ】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+次の かけ算を しましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{p{30mm}p{30mm}p{30mm}p{30mm}}
+  (1) $10 \times 6 =$ \textcolor{answerred}{\bfseries 60} & (2) $4 \times 10 =$ \textcolor{answerred}{\bfseries 40} & (3) $0 \times 9 =$ \textcolor{answerred}{\bfseries 0} & (4) $7 \times 0 =$ \textcolor{answerred}{\bfseries 0} \\[5mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}$10$のだんと $0$のかけ算の きまりを 思い出しましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{2mm}
+
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) $5 \times 8 = 8 \times \square$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 5} \\[2mm]
+  \textcolor{answerred}{\small 交換法則：$5 \times 8 = 8 \times 5$} & \\[4mm]
+  (2) $4 \times \square = 28$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 7} \\[2mm]
+  \textcolor{answerred}{\small $28 \div 4 = 7$} & \\[4mm]
+  (3) $6 \times 5 = 6 \times 4 + \square$ & \hspace{10mm}$\square$ = \textcolor{answerred}{\bfseries 6} \\[2mm]
+  \textcolor{answerred}{\small $30 - 24 = 6$} & \\[3mm]
+\end{tabular}
+
+\vspace{2mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}かけ算の きまりを つかって 考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+
+% ===== 問題3 =====
+\problemnum{3}\hspace{2mm}
+1ふくろ 10こ入りの あめが あります。
+
+\vspace{2mm}
+
+\hspace{6mm}(1) 4ふくろ 買うと、あめは 全部で 何こですか。
+
+\vspace{2mm}
+\hspace{10mm}（式）\textcolor{answerred}{\bfseries 10×4=40}\hspace{10mm}答え（\textcolor{answerred}{\bfseries 40}こ）
+
+\vspace{5mm}
+
+\hspace{6mm}(2) 50このあめを もらいました。何ふくろ分に なりますか。
+
+\vspace{2mm}
+\hspace{10mm}（式）\textcolor{answerred}{\bfseries 50÷10=5}\hspace{10mm}答え（\textcolor{answerred}{\bfseries 5}ふくろ）
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ===== パッケージ =====
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+
+% ===== フォント設定 =====
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+
+% ===== 色定義 =====
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+
+% ===== カスタムコマンド =====
+\newcommand{\problemnum}[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};
+  }%
+}
+
+% ===== tcolorboxスタイル =====
+\tcbset{
+  tipbox/.style={
+    colback=tipyellow,
+    colframe=orange!70!black,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\small
+  }
+}
+
+% ===== ページスタイル =====
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+
+% ===== タイトル =====
+\noindent
+{\Large\bfseries 何倍でしょう【思考力】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize 名前：\hspace{40mm}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+
+% ===== 問題1 =====
+\problemnum{1}\hspace{2mm}
+ゆみさんは$8$さい、お父さんは$40$さいです。お父さんの年れいはゆみさんの何倍ですか。また、$4$年後は何倍になりますか。
+
+\vspace{2mm}
+\hspace{6mm}（今）（式）
+
+\vspace{12mm}
+
+\hspace{6mm}答え（\hspace{15mm}倍）
+
+\vspace{5mm}
+
+\hspace{6mm}（4年後）（式）
+
+\vspace{12mm}
+
+\hspace{6mm}答え（\hspace{15mm}倍）
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}4年後はそれぞれ何さいになるかを考えてから、何倍かを求めましょう。
+\end{tcolorbox}
+
+\vspace{5mm}
+
+% ===== 問題2 =====
+\problemnum{2}\hspace{2mm}
+$\square$にあてはまる数を求めましょう。
+
+\vspace{3mm}
+
+\hspace{6mm}(1) $\square$の$5$倍は$35$です。\hspace{10mm}$\square = $ \underline{\hspace{20mm}}
+
+\vspace{12mm}
+
+\hspace{6mm}(2) $\square$の$4$倍は$28$です。\hspace{10mm}$\square = $ \underline{\hspace{20mm}}
+
+\vspace{3mm}
+
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}逆算で考えましょう。$\square = $ 全体 $\div$ 倍 で求められます。
+\end{tcolorbox}
+
+% ===== フッター =====
+\vfill
+\begin{center}
+  \small できたら、かならず見直しをしましょう。
+\end{center}
+
+\end{document}

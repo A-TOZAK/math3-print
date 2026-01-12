@@ -1,0 +1,83 @@
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage{luatexja-fontspec}
+\usepackage[top=10mm, bottom=10mm, left=10mm, right=10mm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\setmainjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\setsansjfont[BoldFont=UDDigiKyokashoProN-Bold]{UDDigiKyokashoProN-Medium}
+\definecolor{mainblue}{RGB}{30, 100, 170}
+\definecolor{tipyellow}{RGB}{255, 250, 200}
+\definecolor{answerred}{RGB}{220, 20, 60}
+\newcommand{\problemnum}[1]{\tikz[baseline=(char.base)]{\node[circle, fill=mainblue, text=white, inner sep=1pt, minimum size=18pt, font=\normalsize\bfseries] (char) {#1};}}
+\tcbset{tipbox/.style={colback=tipyellow,colframe=orange!70!black,boxrule=0.6pt,arc=2mm,left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,fontupper=\small}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{16pt}{24pt}\selectfont}
+\begin{document}
+\noindent
+{\Large\bfseries 長さ【標準】}
+\hfill
+\begin{tabular}{|p{60mm}|}
+  \hline
+  \rule{0pt}{20pt}{\normalsize \textcolor{answerred}{\bfseries 【解答】}} \\
+  \hline
+\end{tabular}
+
+\vspace{3mm}
+\hrule height 0.6pt
+
+\vspace{4mm}
+\problemnum{1}\hspace{2mm}
+$\square$に あてはまる 数を かきましょう。
+
+\vspace{3mm}
+\hspace{6mm}
+\begin{tabular}{ll}
+  (1) 2km500m = \textcolor{answerred}{\bfseries 2500}m & (2) 3m40cm = \textcolor{answerred}{\bfseries 340}cm \\[2mm]
+  \textcolor{answerred}{\small $2000+500=2500$} & \textcolor{answerred}{\small $300+40=340$} \\[5mm]
+  (3) 4200m = \textcolor{answerred}{\bfseries 4}km\textcolor{answerred}{\bfseries 200}m & (4) 560cm = \textcolor{answerred}{\bfseries 5}m\textcolor{answerred}{\bfseries 60}cm \\[3mm]
+\end{tabular}
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}単位を そろえて 考えましょう。
+\end{tcolorbox}
+
+\vspace{4mm}
+\problemnum{2}\hspace{2mm}
+次の 計算を しましょう。
+
+\vspace{3mm}
+\hspace{6mm}(1) $2$km$400$m $+$ $1$km$800$m
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $400+800=1200$m$= 1$km$200$m、$2+1+1=4$km}
+
+\vspace{2mm}
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 4}km\textcolor{answerred}{\bfseries 200}m）
+
+\vspace{4mm}
+\hspace{6mm}(2) $4$km$100$m $-$ $1$km$600$m
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $100$mから$600$mは引けない → $1$km借りる}
+
+\vspace{2mm}
+\hspace{10mm}\textcolor{answerred}{\small $1100-600=500$m、$3-1=2$km}
+
+\vspace{2mm}
+\hspace{10mm}答え（\textcolor{answerred}{\bfseries 2}km\textcolor{answerred}{\bfseries 500}m）
+
+\vspace{3mm}
+\begin{tcolorbox}[tipbox]
+  {\bfseries ヒント：}kmと mを 別々に 計算しましょう。$1000$m$= 1$km です。
+\end{tcolorbox}
+\vfill
+\begin{center}
+  \small \textcolor{answerred}{解答は赤字で示しています。}
+\end{center}
+\end{document}
